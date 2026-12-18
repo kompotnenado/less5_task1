@@ -34,7 +34,7 @@ class ReminderPopup(tk.Toplevel):
     """Окно напоминания, которое появляется поверх всех окон.
 
     on_action(action) вызывается с одним из значений:
-    "done", "snooze" (отложить на 5 минут) или "close".
+    "done", "snooze5" / "snooze30" (отложить на 5 / 30 минут) или "close".
     """
 
     def __init__(self, master, title, description, when_text, on_action):
@@ -61,7 +61,9 @@ class ReminderPopup(tk.Toplevel):
         tk.Button(buttons, text="Готово", width=12, bg="#c8e6c9",
                   command=lambda: self._finish("done")).pack(side="left", padx=(0, 6))
         tk.Button(buttons, text="Отложить 5 мин", width=14,
-                  command=lambda: self._finish("snooze")).pack(side="left", padx=6)
+                  command=lambda: self._finish("snooze5")).pack(side="left", padx=6)
+        tk.Button(buttons, text="Отложить 30 мин", width=15, bg="#bbdefb",
+                  command=lambda: self._finish("snooze30")).pack(side="left", padx=(0, 6))
         tk.Button(buttons, text="Закрыть", width=10,
                   command=lambda: self._finish("close")).pack(side="right")
 

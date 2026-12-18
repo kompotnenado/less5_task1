@@ -73,7 +73,8 @@ class ReminderApp(tk.Tk):
         quick = ttk.Frame(form)
         quick.grid(row=2, column=1, sticky="w", pady=(4, 2))
         for text, minutes in (("Через 1 мин", 1), ("Через 5 мин", 5),
-                              ("Через 15 мин", 15), ("Через 1 час", 60)):
+                              ("Через 15 мин", 15), ("Через 30 мин", 30),
+                              ("Через 1 час", 60)):
             ttk.Button(quick, text=text,
                        command=lambda m=minutes: self._set_time_offset(m)).pack(side="left", padx=(0, 6))
 
@@ -242,8 +243,9 @@ class ReminderApp(tk.Tk):
             self._open_popups.discard(rid)
             if action == "done":
                 db.set_status(rid, db.STATUS_DONE)
-            elif action == "snooze":
-                db.snooze(rid, datetime.now() + timedelta(minutes=5))
+            elif action.startswith("snooze"):  # "snooze5" / "snooze30"
+                minutes = int(action[len("snooze"):])
+                db.snooze(rid, datetime.now() + timedelta(minutes=minutes))
             else:  # закрыли без отметки — напоминание просрочено
                 db.set_status(rid, db.STATUS_OVERDUE)
             self.refresh()
